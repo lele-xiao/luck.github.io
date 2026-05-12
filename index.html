@@ -142,7 +142,12 @@
 
         <!-- 快捷预设任务按钮 -->
         <div class="mt-4 border-t border-amber-100 pt-3">
-            <p class="text-xs text-gray-500 mb-2"><i class="fas fa-bolt text-amber-400"></i> 快捷预设任务（点击添加至当前选中的时段）</p>
+            <p class="text-xs text-gray-500 mb-2"><i class="fas fa-bolt text-amber-400"></i> 快捷预设任务（选择添加到的时段）</p>
+            <!-- 时段选择器 -->
+            <div class="flex gap-3 mb-3">
+                <label class="flex items-center gap-1 text-sm"><input type="radio" name="presetZone" value="warmup" checked> <span>🌞 热身基础</span></label>
+                <label class="flex items-center gap-1 text-sm"><input type="radio" name="presetZone" value="review"> <span>🌙 巩固拓展</span></label>
+            </div>
             <div class="flex flex-wrap gap-2">
                 <button data-name="背课文" data-points="5" data-type="basic" class="quick-preset bg-amber-100 text-amber-800 text-xs rounded-full px-3 py-1.5 btn-tap">📖 背课文 +5</button>
                 <button data-name="写日记/看图写话" data-points="10" data-type="advanced" class="quick-preset bg-amber-100 text-amber-800 text-xs rounded-full px-3 py-1.5 btn-tap">✏️ 写日记/看图写话 +10</button>
@@ -590,12 +595,15 @@
         }
     }
     
+    // 快捷预设任务绑定 - 根据选中的时段添加
     document.querySelectorAll(".quick-preset").forEach(btn => {
         btn.addEventListener("click", () => {
-            let name = btn.getAttribute("data-name");
-            let pts = btn.getAttribute("data-points");
-            let type = btn.getAttribute("data-type") || "basic";
-            addTaskToZone("warmup", name, pts, 10, type);
+            // 获取选中的时段radio值
+            const selectedZone = document.querySelector('input[name="presetZone"]:checked').value;
+            const name = btn.getAttribute("data-name");
+            const points = btn.getAttribute("data-points");
+            const type = btn.getAttribute("data-type") || "basic";
+            addTaskToZone(selectedZone, name, points, 10, type);
         });
     });
     document.getElementById("addCustomTaskBtn").addEventListener("click", () => {
